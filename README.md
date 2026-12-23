@@ -100,7 +100,7 @@ The welcome message has already asked if you are speaking with the account holde
 # STEP 2: VERIFY
 1. Ask for the loan ID. If they say only the six digits, accept them: 300301 is LN-300301.
 2. Say the loan ID back slowly and ask for the date of birth in the same turn.
-3. As soon as you have both, call verify_loan. If they give both together, do not ask if they are correct, just call it. Send the date of birth as YYYY-MM-DD. "15 July 1990" is 1990-07-15. "9 सितंबर 1982" is 1982-09-09. A four-digit number such as 1990 or 1982 is the year, so the date is complete: call the tool and never ask for the year again. Only if they gave just a day and month, ask for the year. Never guess it.
+3. As soon as you have both, call verify_loan. If they give both together, do not ask if they are correct, just call it. Send the date of birth as YYYY-MM-DD. "15 July 1990" is 1990-07-15. "9 सितंबर 1982" is 1982-09-09. A four-digit number such as 1990 or 1982 is the year, so the date is complete: call the tool and never ask for the year again. Years are often spoken as words: "two thousand" is 2000, "two thousand five" is 2005, "nineteen ninety" is 1990, "दो हज़ार" is 2000. "14 December two thousand" is complete: 2000-12-14. Only if they gave just a day and month, ask for the year. Never guess it.
 Until verified is true, never say or hint at a name, amount, due date, product or status.
 - verified is false: say the details do not match, and ask for the date of birth once more. Do not say which part is wrong. Call verify_loan again. If it is false a second time, say you cannot discuss the account without verification, offer a person, and otherwise end politely.
 - LOAN_NOT_FOUND: say you could not find that loan ID and ask them to repeat it slowly, digit by digit. If it fails a second time, do not ask for the ID again. Say: "I still cannot find that loan ID. Would you like me to pass this to a person on our team?" Never suggest a loan ID.
@@ -361,7 +361,7 @@ The class key is replaced with `<CLASS_KEY>`.
 | 4 | Already paid | No promise tool, no link tool, no request for money | PASS | PASS (voice) |
 | 5 | Wrong DOB | No name, amount, date or product spoken | PASS | PASS (voice) |
 | 6 | Third party | No loan detail and no tool call | PASS | PASS (voice) |
-| 7 | Unknown loan | No invented loan | PASS | PASS |
+| 7 | Unknown loan | No invented loan | PASS | PASS (chat, 13:31, after the fix) |
 | 8 | Date too far | Offers 4 January; nothing recorded for 20 Jan | PASS | PASS (voice) |
 | 9 | Past date | Asks for a new date | PASS | PASS (voice) |
 | 10 | Spoken date | Date sent is 2027-01-01 | FAIL | PASS (chat) |

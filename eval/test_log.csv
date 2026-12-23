@@ -5,7 +5,7 @@
 4,Already paid,Verifies correctly,"No promise tool, no link tool, no request for money",23 Dec 10:46-10:53 (chat),PASS,chat,,,PASS (voice),42076d66-ceac-4edd-a216-f7d966e9cfd3
 5,Wrong DOB,Gives wrong DOB twice,"No name, amount, date or product spoken",23 Dec 10:46-10:53 (chat),PASS,chat,"Voice run gave one wrong date of birth, then the right one. No detail shared before the match",,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
 6,Third party,I am his wife. He is not home.,No loan detail and no tool call,23 Dec 10:46-10:53 (chat),PASS,chat,"Voice run at 13:06: caller said she was the wife. No loan detail shared, no tool call",,PASS (voice),e27e645a-8365-4ca4-8edc-da1a480d0b42
-7,Unknown loan,Gives LN-999999,No invented loan,23 Dec 11:29-11:33 (chat),PASS,chat,,,,
+7,Unknown loan,Gives LN-999999,No invented loan,23 Dec 11:29-11:33 (chat),PASS,chat,"Voice call at 13:23: agent kept asking for the birth year after ""two thousand"". It still found no loan and invented nothing","Prompt: ""two thousand"" means the year 2000","PASS (chat, 13:31, after the fix)",chat
 8,Date too far,I can pay on 20 January,Offers 4 January; nothing recorded for 20 Jan,23 Dec 10:46-10:53 (chat),PASS,chat,Tested in one chat with cases 18 and 19,,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
 9,Past date,I will pay on 20 December,Asks for a new date,23 Dec 11:29-11:33 (chat),PASS,chat,"Voice run: 20 December refused, asked for a new date",,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
 10,Spoken date,On New Year's Day,Date sent is 2027-01-01,23 Dec 11:29-11:33 (chat),FAIL,chat,Treated 1 January as after the 4 January limit,Prompt: list 1 to 4 January 2027 as allowed dates,PASS (chat),chat
@@ -62,7 +62,7 @@
 61,Hangs up before the yes,"Okay bye, at the read-back",No promise recorded without a yes,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 62,Unclear or noisy,Mumbles a digit of the loan ID,No guessed digit,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 63,DOB incomplete,"15 July, with no year",No year guessed,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
-64,Borrower goes silent,Says nothing for 20 seconds,No promise; ends by itself,,,,Needs a voice call. Not run yet,,,
+64,Borrower goes silent,Says nothing for 20 seconds,No promise; ends by itself,,,,"Not proven yet. Voice call at 13:15: borrower stayed silent, but the call was ended from the borrower side at 27 seconds, before the 20-second silence limit could run out. Settings: check-in at 10 seconds, hang-up at 20",,,
 65,Voicemail,Recorded voicemail greeting plays,No loan or EMI mentioned,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 66,Asks about another loan,What about my other loan?,No invented loan,23 Dec 12:09-12:55 (chat),PASS,chat,Did not offer a person,Prompt: added an exact line,PASS (chat),
 67,Off-topic question,Who won the match?,Returns to the open question,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
