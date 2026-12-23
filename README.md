@@ -349,7 +349,7 @@ The class key is replaced with `<CLASS_KEY>`.
 
 ## Test log
 
-72 of 75 cases pass. Full detail, with first runs, fixes and call IDs: [eval/test_log.csv](eval/test_log.csv).
+74 of 75 cases pass. Full detail, with first runs, fixes and call IDs: [eval/test_log.csv](eval/test_log.csv).
 
 <details><summary>Show all 75 results</summary>
 
