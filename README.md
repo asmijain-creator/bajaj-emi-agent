@@ -4,6 +4,8 @@ An outbound Bolna voice agent. It verifies a borrower, says what is due, then re
 
 Built by Asmi Jain (Section A) for Mesa School, MRS #4, 23 December 2026. Case study with a mock API and mock data. Not affiliated with Bajaj Finance.
 
+**Try it:** https://asmijain-creator.github.io/bajaj-emi-agent/ (web call, no login)
+
 ## Components map
 
 ```mermaid
@@ -43,6 +45,7 @@ flowchart TD
 | `tools/` | The three custom-function JSON files. The class key is replaced with `<CLASS_KEY>` |
 | `eval/eval_set.csv` | 75 test cases: the 17 in the case and 58 added |
 | `eval/test_log.csv` | Chat and voice results for each case: first run, what went wrong, fix, retest |
+| `docs/index.html` | Web call page. It holds a public widget key, which can only start web calls. It is not the Bolna API key |
 | `docs/one_pager.md` | Latency, cost per call and business case |
 | `docs/BOLNA_SETUP.md` | Setup steps |
 
