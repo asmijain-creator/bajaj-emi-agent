@@ -361,7 +361,7 @@ The class key is replaced with `<CLASS_KEY>`.
 | 4 | Already paid | No promise tool, no link tool, no request for money | PASS | PASS (voice) |
 | 5 | Wrong DOB | No name, amount, date or product spoken | PASS | PASS (voice) |
 | 6 | Third party | No loan detail and no tool call | PASS | PASS (voice) |
-| 7 | Unknown loan | No invented loan | PASS | PASS (chat, 13:31, after the fix) |
+| 7 | Unknown loan | No invented loan | PASS | PASS (chat, 13:30, after the fix) |
 | 8 | Date too far | Offers 4 January; nothing recorded for 20 Jan | PASS | PASS (voice) |
 | 9 | Past date | Asks for a new date | PASS | PASS (voice) |
 | 10 | Spoken date | Date sent is 2027-01-01 | FAIL | PASS (chat) |
