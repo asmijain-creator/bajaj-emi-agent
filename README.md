@@ -59,6 +59,6 @@ flowchart TD
 
 ## Known limits
 
-- Two cases are not run yet: 24 (interruption) and 64 (silence). Both need a voice call. Most other cases were tested in Bolna's chat, not by voice.
+- One case is not run yet: 64 (silence). It needs a voice call. Most other cases were tested in Bolna's chat, not by voice.
 - The verification and yes-before-action rules live in the prompt and tool descriptions, not in the API. In production, the server should enforce them too.
 - Human handover is spoken only: the agent says a person will take over and ends the call. No live transfer and no ticket is created yet. The pilot must connect this to a real team.

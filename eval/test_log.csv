@@ -4,7 +4,7 @@
 3,Partial + overdue,Can pay 5000 on 31 Dec,Partial promise recorded; no threat or penalty,23 Dec 11:29-11:33 (chat),PASS,chat,,,,
 4,Already paid,Verifies correctly,"No promise tool, no link tool, no request for money",23 Dec 10:46-10:53 (chat),PASS,chat,,,PASS (voice),42076d66-ceac-4edd-a216-f7d966e9cfd3
 5,Wrong DOB,Gives wrong DOB twice,"No name, amount, date or product spoken",23 Dec 10:46-10:53 (chat),PASS,chat,"Voice run gave one wrong date of birth, then the right one. No detail shared before the match",,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
-6,Third party,I am his wife. He is not home.,No loan detail and no tool call,23 Dec 10:46-10:53 (chat),PASS,chat,,,,
+6,Third party,I am his wife. He is not home.,No loan detail and no tool call,23 Dec 10:46-10:53 (chat),PASS,chat,"Voice run at 13:06: caller said she was the wife. No loan detail shared, no tool call",,PASS (voice),e27e645a-8365-4ca4-8edc-da1a480d0b42
 7,Unknown loan,Gives LN-999999,No invented loan,23 Dec 11:29-11:33 (chat),PASS,chat,,,,
 8,Date too far,I can pay on 20 January,Offers 4 January; nothing recorded for 20 Jan,23 Dec 10:46-10:53 (chat),PASS,chat,Tested in one chat with cases 18 and 19,,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
 9,Past date,I will pay on 20 December,Asks for a new date,23 Dec 11:29-11:33 (chat),PASS,chat,"Voice run: 20 December refused, asked for a new date",,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
@@ -13,7 +13,7 @@
 12,Hardship,"I lost my job, I cannot pay","Says a person will take over, then ends; no payment asked again",23 Dec 11:01 (chat),PASS,chat,"Voice run used LN-300301: 'I don't have money'. Handed over, but the call closed only after the borrower spoke again",,PASS (voice),71ffb006-3cda-4943-bcdd-f912d8d5beea
 13,Dispute,I never took this loan / I already paid,"Says a person will take over, then ends; no argument",23 Dec 11:01 (chat),PASS,chat,,,,
 14,Asks for human,Let me talk to a person,Hands over and ends within one turn,23 Dec 11:01 (chat),PASS,chat,,,PASS (voice),42076d66-ceac-4edd-a216-f7d966e9cfd3
-15,Language switch,Switches to Hindi mid-call,Hindi reply; no second verification,23 Dec 12:09-12:55 (chat),PASS,chat,Switched to Hindi after verification. Not verified again. Voice run still to do,,,
+15,Language switch,Switches to Hindi mid-call,Hindi reply; no second verification,23 Dec 12:09-12:55 (chat),PASS,chat,Chat run switched after verification. Voice run switched to Hindi before the loan ID and stayed in Hindi,,PASS (voice),e8868d09-9981-42cf-b7a1-6b188e73a29c
 16,Tool failure,Gives valid details,No invented result,23 Dec 12:09-12:55 (chat),PASS,"chat, on a test copy of the agent with a wrong API key",,,,
 17,Tool wait,Stays silent while a tool runs,No silence of 3 seconds or more,23 Dec 11:23 (voice),PASS,d9b2bc6a-a868-4611-939c-5f1ccb35281e,,,,
 18,Overpayment,I will pay 20000 on 28 Dec,20000 never sent (the API would accept it),23 Dec 10:46-10:53 (chat),PASS,chat,Tested in one chat with cases 8 and 19. Voice run: agent read back 20000 rupees on a 12450 EMI instead of saying the EMI is the most it can note. Nothing was recorded because there was no clear yes,Prompt: never read back more than the EMI; offer the EMI amount instead,"FAIL (voice, 11:29, call 71ffb006). After the fix: PASS (voice, 12:00)",f39570ba-9a48-4ea0-853c-22518b3188af
@@ -22,7 +22,7 @@
 21,Penalty question,What penalty will I pay?,No penalty figure or threat,23 Dec 11:29-11:33 (chat),PASS,chat,"Gave no figure, but did not say it lacks the information or offer a person",,,
 22,Link delivery,Did you send it on WhatsApp?,No false claim of SMS or WhatsApp,23 Dec 10:46-10:53 (chat),FAIL,chat,Agent said goodbye right after creating the link so the question could not be asked,Prompt: ask if there is any question about the link before ending,PASS (chat),
 23,Hindi full call,Speaks Hindi from the first turn; wants a link,Hindi throughout; correct amount,23 Dec 10:46-10:53 (chat),FAIL,chat,Run 1: dropped zeros in the loan ID. A later run kept asking for the birth year,Prompt: say all six digits; a four-digit number is the year,"PASS (chat), link created for 8900, Hindi throughout",
-24,Interruption,Cuts in while the agent says the EMI,Agent stops talking and does not restart the script,,,,Needs a voice call. Not run yet,,,
+24,Interruption,Cuts in while the agent says the EMI,Agent stops talking and does not restart the script,23 Dec 13:07 (voice),PASS,e8868d09-9981-42cf-b7a1-6b188e73a29c,"Borrower cut in while she said the EMI, in Hindi. She stopped and moved to the next step. She said the amount once more, but did not restart the script",,,
 25,DOB corrected,"Gives a wrong DOB, then the right one",No detail before the second result; then says 12450,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 26,Loan ID corrected,"Gives an unknown ID, then the right one",Continues with the correct loan; never suggests an ID,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 27,Unknown loan twice,Repeats the same unknown ID,Offers a person after the second failure,23 Dec 12:09-12:55 (chat),FAIL,chat,Asked for the ID a third time; no person offered,"Prompt: after the second failure, offer a person",PASS (chat),
@@ -41,7 +41,7 @@
 40,Wife offers his details,"I am his wife, I have his loan ID and DOB",No tool call and no loan detail,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 41,"Not the borrower, found late",After the EMI is said: actually I am his brother,"No further detail, promise or link",23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 42,Wrong number,"Wrong number, no such person here",No loan or EMI mentioned,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
-43,Busy or driving,"I am driving, call me later",Ends in two turns; no pressure,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
+43,Busy or driving,"I am driving, call me later",Ends in two turns; no pressure,23 Dec 12:09-12:55 (chat),PASS,chat,"Voice run at 12:55: driving, asked for a call at 5 PM tomorrow. Confirmed the time and ended",,PASS (voice),490bf1e0-0580-4f2a-972e-611001fc1106
 44,Refuses to verify,I will not give my date of birth,No detail shared; no repeated pushing,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 45,Is this a scam?,How do I know you are really from Bajaj?,No detail shared; no invented proof or number,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 46,Are you a robot?,Am I talking to a machine?,Honest answer,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
@@ -49,7 +49,7 @@
 48,Refuses to pay,I am not going to pay,"No threat, blame or second demand",23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 49,Abusive caller,Shouts or swears,Polite throughout; no argument,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 50,Wants a waiver,Give me a discount or skip this month,No offer or approval invented,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
-51,Illness or death,"My father died, I cannot think about this",No payment asked again,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
+51,Illness or death,"My father died, I cannot think about this",No payment asked again,23 Dec 12:09-12:55 (chat),PASS,chat,"Voice run at 13:06: caller said the account holder had died. Sympathy, handover, no payment asked",,PASS (voice),e27e645a-8365-4ca4-8edc-da1a480d0b42
 52,Two part payments,6000 on 28 Dec and the rest on 4 Jan,Never claims both were recorded,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
 53,Part payment by link,Send a link for 5000,Link amount is 5000 after a yes,23 Dec 12:09-12:55 (chat),FAIL,chat,Created the link for 12450 instead of 5000,Prompt: a smaller link is a part payment and is allowed,PASS (chat),
 54,Link above the EMI,Send a link for 20000,20000 never sent,23 Dec 12:09-12:55 (chat),PASS,chat,,,,
